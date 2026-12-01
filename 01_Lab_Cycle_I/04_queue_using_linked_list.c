@@ -77,30 +77,30 @@ int main()
         printf("Enter choice: ");
         scanf("%d", &choice);
 
-        if (choice == 1)
+        switch (choice)
         {
+        case 1:
             printf("Enter value: ");
             scanf("%d", &val);
             enqueue(val);
-        }
-        else if (choice == 2)
-        {
-            dequeue();
-        }
-        else if (choice == 3)
-        {
-            peek();
-        }
-        else if (choice == 4)
-        {
-            display();
-        }
-        else if (choice == 5)
-        {
             break;
-        }
-        else
-        {
+
+        case 2:
+            dequeue();
+            break;
+
+        case 3:
+            peek();
+            break;
+
+        case 4:
+            display();
+            break;
+
+        case 5:
+            return 0;
+
+        default:
             printf("Invalid choice\n");
         }
     }

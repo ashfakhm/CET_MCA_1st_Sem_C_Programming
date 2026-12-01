@@ -43,61 +43,61 @@ int main()
         printf("Enter choice: ");
         scanf("%d", &choice);
 
-        if (choice == 1)
+        switch (choice)
         {
+        case 1:
             for (int i = 0; i < n; i++)
                 res[i] = a[i] | b[i];
             display(res, n);
-        }
-        else if (choice == 2)
-        {
+            break;
+
+        case 2:
             for (int i = 0; i < n; i++)
                 res[i] = a[i] & b[i];
             display(res, n);
-        }
-        else if (choice == 3)
-        {
+            break;
+
+        case 3:
             for (int i = 0; i < n; i++)
                 res[i] = a[i] & !b[i];
             display(res, n);
-        }
-        else if (choice == 4)
-        {
+            break;
+
+        case 4:
             for (int i = 0; i < n; i++)
                 res[i] = b[i] & !a[i];
             display(res, n);
-        }
-        else if (choice == 5)
-        {
+            break;
+
+        case 5:
             for (int i = 0; i < n; i++)
                 res[i] = !a[i];
             display(res, n);
-        }
-        else if (choice == 6)
-        {
+            break;
+
+        case 6:
             for (int i = 0; i < n; i++)
                 res[i] = !b[i];
             display(res, n);
-        }
-        else if (choice == 7)
-        {
+            break;
+
+        case 7:
             for (int i = 0; i < n; i++)
                 res[i] = a[i] ^ b[i];
             display(res, n);
-        }
-        else if (choice == 8)
-        {
+            break;
+
+        case 8:
             printf("Set A: ");
             display(a, n);
             printf("Set B: ");
             display(b, n);
-        }
-        else if (choice == 9)
-        {
             break;
-        }
-        else
-        {
+
+        case 9:
+            return 0;
+
+        default:
             printf("Invalid choice\n");
         }
     }

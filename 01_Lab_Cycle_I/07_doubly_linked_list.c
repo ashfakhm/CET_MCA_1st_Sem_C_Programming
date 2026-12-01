@@ -181,54 +181,54 @@ int main()
         printf("Enter choice: ");
         scanf("%d", &choice);
 
-        if (choice == 1)
+        switch (choice)
         {
+        case 1:
             printf("Enter value: ");
             scanf("%d", &val);
             insertBeg(val);
-        }
-        else if (choice == 2)
-        {
+            break;
+
+        case 2:
             printf("Enter value: ");
             scanf("%d", &val);
             insertEnd(val);
-        }
-        else if (choice == 3)
-        {
+            break;
+
+        case 3:
             printf("Enter value and position: ");
             scanf("%d %d", &val, &pos);
             insertPos(val, pos);
-        }
-        else if (choice == 4)
-        {
+            break;
+
+        case 4:
             deleteBeg();
-        }
-        else if (choice == 5)
-        {
+            break;
+
+        case 5:
             deleteEnd();
-        }
-        else if (choice == 6)
-        {
+            break;
+
+        case 6:
             printf("Enter position: ");
             scanf("%d", &pos);
             deletePos(pos);
-        }
-        else if (choice == 7)
-        {
+            break;
+
+        case 7:
             display();
-        }
-        else if (choice == 8)
-        {
+            break;
+
+        case 8:
             printf("Enter value: ");
             scanf("%d", &val);
             search(val);
-        }
-        else if (choice == 9)
-        {
             break;
-        }
-        else
-        {
+
+        case 9:
+            return 0;
+
+        default:
             printf("Invalid choice\n");
         }
     }

@@ -117,48 +117,48 @@ int main()
         printf("Enter choice: ");
         scanf("%d", &choice);
 
-        if (choice == 1)
+        switch (choice)
         {
+        case 1:
             printf("Enter value: ");
             scanf("%d", &val);
             root = insert(root, val);
-        }
-        else if (choice == 2)
-        {
+            break;
+
+        case 2:
             printf("Enter value: ");
             scanf("%d", &val);
             root = deleteNode(root, val);
-        }
-        else if (choice == 3)
-        {
+            break;
+
+        case 3:
             printf("Enter value: ");
             scanf("%d", &val);
             if (search(root, val))
                 printf("Found\n");
             else
                 printf("Not found\n");
-        }
-        else if (choice == 4)
-        {
+            break;
+
+        case 4:
             inorder(root);
             printf("\n");
-        }
-        else if (choice == 5)
-        {
+            break;
+
+        case 5:
             preorder(root);
             printf("\n");
-        }
-        else if (choice == 6)
-        {
+            break;
+
+        case 6:
             postorder(root);
             printf("\n");
-        }
-        else if (choice == 7)
-        {
             break;
-        }
-        else
-        {
+
+        case 7:
+            return 0;
+
+        default:
             printf("Invalid choice\n");
         }
     }

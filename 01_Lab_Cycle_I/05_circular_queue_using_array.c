@@ -11,8 +11,9 @@ int main()
         printf("Enter choice: ");
         scanf("%d", &choice);
 
-        if (choice == 1)
+        switch (choice)
         {
+        case 1:
             if (count == 5)
             {
                 printf("Queue is full\n");
@@ -24,9 +25,9 @@ int main()
                 q[(front + count) % 5] = val;
                 count++;
             }
-        }
-        else if (choice == 2)
-        {
+            break;
+
+        case 2:
             if (count == 0)
             {
                 printf("Queue is empty\n");
@@ -37,9 +38,9 @@ int main()
                 front = (front + 1) % 5;
                 count--;
             }
-        }
-        else if (choice == 3)
-        {
+            break;
+
+        case 3:
             if (count == 0)
             {
                 printf("Queue is empty\n");
@@ -50,13 +51,12 @@ int main()
                     printf("%d ", q[(front + i) % 5]);
                 printf("\n");
             }
-        }
-        else if (choice == 4)
-        {
             break;
-        }
-        else
-        {
+
+        case 4:
+            return 0;
+
+        default:
             printf("Invalid choice\n");
         }
     }

@@ -10,8 +10,9 @@ int main()
         printf("Enter choice: ");
         scanf("%d", &choice);
 
-        if (choice == 1)
+        switch (choice)
         {
+        case 1:
             printf("Enter value: ");
             scanf("%d", &val);
             printf("Enter position: ");
@@ -28,9 +29,9 @@ int main()
                 a[pos - 1] = val;
                 n++;
             }
-        }
-        else if (choice == 2)
-        {
+            break;
+
+        case 2:
             printf("Enter position: ");
             scanf("%d", &pos);
 
@@ -44,9 +45,9 @@ int main()
                     a[i - 1] = a[i];
                 n--;
             }
-        }
-        else if (choice == 3)
-        {
+            break;
+
+        case 3:
             if (n == 0)
             {
                 printf("Array is empty\n");
@@ -57,8 +58,9 @@ int main()
                     printf("%d ", a[i]);
                 printf("\n");
             }
-        }
-        else if (choice == 4)
+            break;
+
+        case 4:
         {
             printf("Enter value: ");
             scanf("%d", &val);
@@ -75,13 +77,13 @@ int main()
             }
             if (!found)
                 printf("Not found\n");
-        }
-        else if (choice == 5)
-        {
             break;
         }
-        else
-        {
+
+        case 5:
+            return 0;
+
+        default:
             printf("Invalid choice\n");
         }
     }
