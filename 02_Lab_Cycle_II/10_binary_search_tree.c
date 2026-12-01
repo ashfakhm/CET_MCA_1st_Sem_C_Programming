@@ -86,6 +86,26 @@ void inorder(struct node *root)
     }
 }
 
+void preorder(struct node *root)
+{
+    if (root != NULL)
+    {
+        printf("%d ", root->data);
+        preorder(root->left);
+        preorder(root->right);
+    }
+}
+
+void postorder(struct node *root)
+{
+    if (root != NULL)
+    {
+        postorder(root->left);
+        postorder(root->right);
+        printf("%d ", root->data);
+    }
+}
+
 int main()
 {
     struct node *root = NULL;
@@ -93,7 +113,7 @@ int main()
 
     while (1)
     {
-        printf("\n1.Insert 2.Delete 3.Search 4.Display 5.Exit\n");
+        printf("\n1.Insert 2.Delete 3.Search 4.Inorder 5.Preorder 6.Postorder 7.Exit\n");
         printf("Enter choice: ");
         scanf("%d", &choice);
 
@@ -124,6 +144,16 @@ int main()
             printf("\n");
         }
         else if (choice == 5)
+        {
+            preorder(root);
+            printf("\n");
+        }
+        else if (choice == 6)
+        {
+            postorder(root);
+            printf("\n");
+        }
+        else if (choice == 7)
         {
             break;
         }
