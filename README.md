@@ -13,7 +13,7 @@
 
 ## Lab Architecture & Curriculum Roadmap
 
-The laboratory coursework progresses from fundamental terminal I/O and procedural logic to branching conditionals, data arrays, and structured computational routines:
+The introductory programs progress from fundamental terminal I/O and procedural logic to branching conditionals, data arrays, and structured computational routines. The official Data Structures Lab cycles are listed below.
 
 ```mermaid
 flowchart TD
@@ -61,21 +61,41 @@ flowchart TD
 
 ---
 
+## Official Lab Cycle Syllabus
+
+The syllabus image and the Cycle I lab-record PDF are stored together in [`docs/lab-records/`](./docs/lab-records/).
+
+![20MCA135 Data Structures Lab syllabus for Cycles I and II](./docs/lab-records/lab_cycles_i_ii.jpg)
+
+- [Lab record PDF: Cycle I](./docs/lab-records/ADS_Lab_Record_Cycle_I.pdf)
+
 ## Program Index
 
-### Actual Lab Problems
+### Lab Cycle I
 
-| Program | Core Concept | Description |
+| Program | Topic | Source |
 | :--- | :--- | :--- |
-| [`01_merge_sorted_arrays.c`](./01_Actual_Lab_Problems/01_merge_sorted_arrays.c) | Sorted Merge | Merges two user-input sorted integer arrays into a single sorted array. |
-| [`02_array_operations.c`](./01_Actual_Lab_Problems/02_array_operations.c) | Array Insert/Delete/Search | Menu-driven array insertion, deletion, linear search, and display. |
-| [`03_linked_list_operations.c`](./01_Actual_Lab_Problems/03_linked_list_operations.c) | Singly Linked List Operations | Menu-driven singly linked list with insertion/deletion at start, end, and position, search, and display. |
-| [`04_stack_using_linked_list.c`](./01_Actual_Lab_Problems/04_stack_using_linked_list.c) | Dynamic Stack | Dynamic linked-list implementation of stack with push, pop, peek, and display. |
-| [`05_queue_using_linked_list.c`](./01_Actual_Lab_Problems/05_queue_using_linked_list.c) | Dynamic Queue | Dynamic linked-list implementation of FIFO queue with enqueue, dequeue, and display. |
-| [`06_circular_queue_using_array.c`](./01_Actual_Lab_Problems/06_circular_queue_using_array.c) | Circular Array Queue | Fixed-capacity circular queue using modular arithmetic with enqueue, dequeue, and display. |
-| [`07_doubly_linked_list.c`](./01_Actual_Lab_Problems/07_doubly_linked_list.c) | Doubly Linked List Operations | Menu-driven doubly linked list supporting insertion/deletion at start, end, and position, and traversal. |
-| [`08_binary_search_tree.c`](./01_Actual_Lab_Problems/08_binary_search_tree.c) | Binary Search Tree | Menu-driven binary search tree supporting insertion, deletion, searching, and inorder traversal. |
-| [`09_disjoint_set.c`](./01_Actual_Lab_Problems/09_disjoint_set.c) | Disjoint Set Union-Find | Creates separate sets and supports union, representative lookup, and parent-array display. |
+| 1 | Advanced GCC use, GDB familiarization, and gprof profiling | [`01_advanced_gcc_gdb_gprof.c`](./01_Lab_Cycle_I/01_advanced_gcc_gdb_gprof.c) |
+| 2 | Array operations | [`02_array_operations.c`](./01_Lab_Cycle_I/02_array_operations.c) |
+| 3 | Stack operations | [`03_stack_using_linked_list.c`](./01_Lab_Cycle_I/03_stack_using_linked_list.c) |
+| 4 | Queue operations | [`04_queue_using_linked_list.c`](./01_Lab_Cycle_I/04_queue_using_linked_list.c) |
+| 5 | Circular queue operations | [`05_circular_queue_using_array.c`](./01_Lab_Cycle_I/05_circular_queue_using_array.c) |
+| 6 | Linked list operations | [`06_linked_list_operations.c`](./01_Lab_Cycle_I/06_linked_list_operations.c) |
+| 7 | Doubly linked list | [`07_doubly_linked_list.c`](./01_Lab_Cycle_I/07_doubly_linked_list.c) |
+| 8 | Circular linked list | [`08_circular_linked_list.c`](./01_Lab_Cycle_I/08_circular_linked_list.c) |
+| 9 | Set operations using bit strings | [`09_set_using_bit_string.c`](./01_Lab_Cycle_I/09_set_using_bit_string.c) |
+
+### Lab Cycle II
+
+| Program | Topic | Source |
+| :--- | :--- | :--- |
+| 10 | Binary search tree | [`10_binary_search_tree.c`](./02_Lab_Cycle_II/10_binary_search_tree.c) |
+| 11 | Prim's algorithm | [`11_prims_algorithm.c`](./02_Lab_Cycle_II/11_prims_algorithm.c) |
+| 12 | Kruskal's algorithm | [`12_kruskals_algorithm.c`](./02_Lab_Cycle_II/12_kruskals_algorithm.c) |
+| 13 | Dijkstra's algorithm | [`13_dijkstras_algorithm.c`](./02_Lab_Cycle_II/13_dijkstras_algorithm.c) |
+| 14 | Topological sorting | [`14_topological_sorting.c`](./02_Lab_Cycle_II/14_topological_sorting.c) |
+| 15 | Depth-first search (DFS) | [`15_depth_first_search.c`](./02_Lab_Cycle_II/15_depth_first_search.c) |
+| 16 | Breadth-first search (BFS) | [`16_breadth_first_search.c`](./02_Lab_Cycle_II/16_breadth_first_search.c) |
 
 ### Playground Programs
 
@@ -141,7 +161,7 @@ Execute the compiled binary directly in the terminal:
 To compile all source files in one pass:
 
 ```bash
-for file in 01_Actual_Lab_Problems/*.c 02_Playground/*.c; do
+for file in 01_Lab_Cycle_I/*.c 02_Lab_Cycle_II/*.c 02_Playground/*.c; do
   gcc -Wall -std=c11 "$file" -o "${file%.c}"
 done
 ```
@@ -188,23 +208,33 @@ As You're age is 18 and Equal Aged You are Eligible to vote
 
 ## Repository Structure
 
-Two folders separate programs by purpose:
+The numbered programs are grouped by lab cycle; practice programs are kept separate:
 
-- `01_Actual_Lab_Problems/` — programs given by teachers in theory/lab classes for understanding concepts (not record programs).
-- `02_Playground/` — own practice programs written for the lab record.
+- `01_Lab_Cycle_I/` — official Cycle I programs 1-9.
+- `02_Lab_Cycle_II/` — official Cycle II programs 10-16.
+- `02_Playground/` — introductory practice programs and scratch files.
+- `docs/lab-records/` — syllabus image and lab-record PDF.
 
 ```text
 .
-├── 01_Actual_Lab_Problems/
-│   ├── 01_merge_sorted_arrays.c             # Merging two sorted arrays into one
-│   ├── 02_array_operations.c                # Menu-driven array insert, delete, search, display
-│   ├── 03_linked_list_operations.c          # Singly linked list insert/delete at pos, search
-│   ├── 04_stack_using_linked_list.c         # Dynamic stack with push, pop, peek, display
-│   ├── 05_queue_using_linked_list.c         # Dynamic FIFO queue with enqueue, dequeue, display
-│   ├── 06_circular_queue_using_array.c      # Array circular queue with modular indexing
-│   ├── 07_doubly_linked_list.c              # Doubly linked list insert/delete at pos, display
-│   ├── 08_binary_search_tree.c              # Binary search tree insert, delete, search, traversal
-│   └── 09_disjoint_set.c                    # Disjoint set union-find operations
+├── 01_Lab_Cycle_I/
+│   ├── 01_advanced_gcc_gdb_gprof.c
+│   ├── 02_array_operations.c
+│   ├── 03_stack_using_linked_list.c
+│   ├── 04_queue_using_linked_list.c
+│   ├── 05_circular_queue_using_array.c
+│   ├── 06_linked_list_operations.c
+│   ├── 07_doubly_linked_list.c
+│   ├── 08_circular_linked_list.c
+│   └── 09_set_using_bit_string.c
+├── 02_Lab_Cycle_II/
+│   ├── 10_binary_search_tree.c
+│   ├── 11_prims_algorithm.c
+│   ├── 12_kruskals_algorithm.c
+│   ├── 13_dijkstras_algorithm.c
+│   ├── 14_topological_sorting.c
+│   ├── 15_depth_first_search.c
+│   └── 16_breadth_first_search.c
 ├── 02_Playground/
 │   ├── 01_HelloWorld.c                       # Basic Hello World program
 │   ├── 02_InputName.c                        # String buffer reading
@@ -223,5 +253,9 @@ Two folders separate programs by purpose:
 │   ├── 15_LinkedListMenuDriven.c             # Menu-driven linked list ops
 │   ├── 16_LinkedListMenuDrivenWhile.c        # While-loop menu linked list
 │   └── extras_*.c                            # Practice & exploratory sandbox files
+├── docs/
+│   └── lab-records/
+│       ├── ADS_Lab_Record_Cycle_I.pdf
+│       └── lab_cycles_i_ii.jpg
 └── README.md                                 # Coursework index and lab guide
 ```
