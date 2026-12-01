@@ -1,112 +1,137 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef struct Node {
-    int data;
-    struct Node *left, *right;
-} Node;
-
-Node *insert(Node *root, int value)
+struct node
 {
-    if (root == NULL) {
-        root = malloc(sizeof(*root));
-        if (root == NULL)
-            exit(1);
-        root->data = value;
-        root->left = root->right = NULL;
-    } else if (value < root->data)
-        root->left = insert(root->left, value);
-    else if (value > root->data)
-        root->right = insert(root->right, value);
+    int data;
+    struct node *left, *right;
+};
+
+struct node *insert(struct node *root, int val)
+{
+    if (root == NULL)
+    {
+        struct node *n = malloc(sizeof(struct node));
+        n->data = val;
+        n->left = n->right = NULL;
+        return n;
+    }
+
+    if (val < root->data)
+        root->left = insert(root->left, val);
+    else if (val > root->data)
+        root->right = insert(root->right, val);
+
     return root;
 }
 
-Node *findMin(Node *root)
+struct node *findMin(struct node *root)
 {
     while (root->left != NULL)
         root = root->left;
+
     return root;
 }
 
-Node *delete(Node *root, int value)
+struct node *deleteNode(struct node *root, int val)
 {
     if (root == NULL)
         return NULL;
-    if (value < root->data)
-        root->left = delete(root->left, value);
-    else if (value > root->data)
-        root->right = delete(root->right, value);
-    else {
-        if (root->left == NULL) {
-            Node *temp = root->right;
+
+    if (val < root->data)
+        root->left = deleteNode(root->left, val);
+    else if (val > root->data)
+        root->right = deleteNode(root->right, val);
+    else
+    {
+        if (root->left == NULL)
+        {
+            struct node *temp = root->right;
             free(root);
             return temp;
         }
-        if (root->right == NULL) {
-            Node *temp = root->left;
+        if (root->right == NULL)
+        {
+            struct node *temp = root->left;
             free(root);
             return temp;
         }
-        Node *temp = findMin(root->right);
+
+        struct node *temp = findMin(root->right);
         root->data = temp->data;
-        root->right = delete(root->right, temp->data);
+        root->right = deleteNode(root->right, temp->data);
     }
+
     return root;
 }
 
-int search(Node *root, int value)
+int search(struct node *root, int val)
 {
     if (root == NULL)
         return 0;
-    if (value == root->data)
+    if (val == root->data)
         return 1;
-    if (value < root->data)
-        return search(root->left, value);
-    return search(root->right, value);
+    if (val < root->data)
+        return search(root->left, val);
+    return search(root->right, val);
 }
 
-void inorder(Node *root)
+void inorder(struct node *root)
 {
-    if (root != NULL) {
+    if (root != NULL)
+    {
         inorder(root->left);
         printf("%d ", root->data);
         inorder(root->right);
     }
 }
 
-int main(void)
+int main()
 {
-    Node *root = NULL;
-    int choice, value;
-    while (1) {
-        puts("\n1.Insert 2.Delete 3.Search 4.Display 5.Exit");
+    struct node *root = NULL;
+    int choice, val;
+
+    while (1)
+    {
+        printf("\n1.Insert 2.Delete 3.Search 4.Display 5.Exit\n");
         printf("Enter choice: ");
-        if (scanf("%d", &choice) != 1)
-            break;
-        if (choice == 5)
-            break;
-        if (choice >= 1 && choice <= 3) {
+        scanf("%d", &choice);
+
+        if (choice == 1)
+        {
             printf("Enter value: ");
-            if (scanf("%d", &value) != 1)
-                break;
+            scanf("%d", &val);
+            root = insert(root, val);
         }
-        switch (choice) {
-        case 1:
-            root = insert(root, value);
-            break;
-        case 2:
-            root = delete(root, value);
-            break;
-        case 3:
-            printf(search(root, value) ? "Value found\n" : "Value not found\n");
-            break;
-        case 4:
+        else if (choice == 2)
+        {
+            printf("Enter value: ");
+            scanf("%d", &val);
+            root = deleteNode(root, val);
+        }
+        else if (choice == 3)
+        {
+            printf("Enter value: ");
+            scanf("%d", &val);
+            if (search(root, val))
+                printf("Found\n");
+            else
+                printf("Not found\n");
+        }
+        else if (choice == 4)
+        {
             inorder(root);
-            puts("");
+            printf("\n");
+        }
+        else if (choice == 5)
+        {
             break;
-        default:
-            puts("Invalid choice");
+        }
+        else
+        {
+            printf("Invalid choice\n");
         }
     }
+
     return 0;
 }

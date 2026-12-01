@@ -1,75 +1,109 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef struct Node {
-    int data;
-    struct Node *next;
-} Node;
-
-void display(Node *front)
+struct node
 {
-    if (front == NULL)
-        puts("Queue is empty");
+    int data;
+    struct node *next;
+};
+
+struct node *front = NULL, *rear = NULL;
+
+void enqueue(int val)
+{
+    struct node *p = malloc(sizeof(struct node));
+    p->data = val;
+    p->next = NULL;
+
+    if (rear == NULL)
+    {
+        front = rear = p;
+    }
     else
-        printf("Queue is..:");
-    for (Node *p = front; p != NULL; p = p->next)
-        printf("%d%s", p->data, p->next ? "->" : "\n");
+    {
+        rear->next = p;
+        rear = p;
+    }
 }
 
-int main(void)
+void dequeue()
 {
-    Node *front = NULL, *rear = NULL;
-    int choice, value;
-    puts("..Queue Operations..");
-    while (1) {
-        puts("\n1.Enqueue 2.Dequeue 3.Display 4.Peek 5.Exit");
+    if (front == NULL)
+    {
+        printf("Queue is empty\n");
+        return;
+    }
+
+    struct node *p = front;
+    printf("Deleted: %d\n", p->data);
+    front = front->next;
+    if (front == NULL)
+        rear = NULL;
+    free(p);
+}
+
+void peek()
+{
+    if (front == NULL)
+        printf("Queue is empty\n");
+    else
+        printf("Front: %d\n", front->data);
+}
+
+void display()
+{
+    if (front == NULL)
+    {
+        printf("Queue is empty\n");
+        return;
+    }
+
+    struct node *p = front;
+    while (p != NULL)
+    {
+        printf("%d -> ", p->data);
+        p = p->next;
+    }
+    printf("NULL\n");
+}
+
+int main()
+{
+    int choice, val;
+
+    while (1)
+    {
+        printf("\n1.Enqueue 2.Dequeue 3.Peek 4.Display 5.Exit\n");
         printf("Enter choice: ");
-        if (scanf("%d", &choice) != 1 || choice == 5)
-            break;
-        if (choice == 1) {
-            printf("Enter the value: ");
-            if (scanf("%d", &value) != 1)
-                break;
-            Node *p = malloc(sizeof *p);
-            if (p == NULL) {
-                puts("Memory allocation failed");
-                continue;
-            }
-            p->data = value;
-            p->next = NULL;
-            if (rear != NULL)
-                rear->next = p;
-            else
-                front = p;
-            rear = p;
-        } else if (choice == 2) {
-            if (front == NULL) {
-                puts("Queue underflow");
-                continue;
-            }
-            Node *p = front;
-            printf("Deleted node %d\n", p->data);
-            front = front->next;
-            if (front == NULL)
-                rear = NULL;
-            free(p);
-        } else if (choice == 4) {
-            if (front == NULL)
-                puts("Queue is empty");
-            else
-                printf("Element at front is %d\n", front->data);
-            continue;
-        } else if (choice != 3) {
-            puts("Invalid choice");
-            continue;
+        scanf("%d", &choice);
+
+        if (choice == 1)
+        {
+            printf("Enter value: ");
+            scanf("%d", &val);
+            enqueue(val);
         }
-        display(front);
+        else if (choice == 2)
+        {
+            dequeue();
+        }
+        else if (choice == 3)
+        {
+            peek();
+        }
+        else if (choice == 4)
+        {
+            display();
+        }
+        else if (choice == 5)
+        {
+            break;
+        }
+        else
+        {
+            printf("Invalid choice\n");
+        }
     }
-    while (front != NULL) {
-        Node *p = front;
-        front = front->next;
-        free(p);
-    }
-    puts("Exiting...");
+
     return 0;
 }

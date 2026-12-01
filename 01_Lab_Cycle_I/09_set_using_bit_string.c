@@ -1,86 +1,106 @@
 #include <stdio.h>
-#define MAX 100
 
-int readSet(int set[], int n, char name)
+void display(int set[], int n)
 {
-    int count, value;
-    printf("Enter number of elements in Set %c: ", name);
-    if (scanf("%d", &count) != 1 || count < 0 || count > n)
-        return 0;
-    printf("Enter elements of Set %c: ", name);
-    for (int i = 0; i < count; i++) {
-        if (scanf("%d", &value) != 1 || value < 0 || value >= n)
-            return 0;
-        set[value] = 1;
-    }
-    if (count == 0)
-        puts("");
-    return 1;
-}
-
-void display(const char *name, int set[], int n)
-{
-    int first = 1;
-    printf("%s: {", name);
-    for (int i = 0; i < n; i++) {
-        if (set[i]) {
-            if (!first)
-                printf(", ");
-            printf("%d", i);
-            first = 0;
-        }
-    }
-    puts("}");
-}
-
-int main(void)
-{
-    int a[MAX] = {0}, b[MAX] = {0}, result[MAX];
-    int n, choice;
-    const char *names[] = {
-        "Union", "Intersection", "Difference (A-B)", "Difference (B-A)",
-        "Complement of A", "Complement of B", "Symmetric Difference",
-        "Display", "Exit"
-    };
-    printf("Enter the size of universal set: ");
-    if (scanf("%d", &n) != 1 || n < 0 || n > MAX)
-        return 0;
+    printf("{ ");
     for (int i = 0; i < n; i++)
-        result[i] = 1;
-    display("Universal Set", result, n);
-    if (!readSet(a, n, 'A') || !readSet(b, n, 'B')) {
-        puts("Invalid set input");
-        return 0;
+    {
+        if (set[i])
+            printf("%d ", i);
     }
-    puts("\n--- Set Operations ---");
-    for (int i = 0; i < 9; i++)
-        printf("%d. %s\n", i + 1, names[i]);
-    while (1) {
-        printf("Enter your choice: ");
-        if (scanf("%d", &choice) != 1 || choice == 9)
+    printf("}\n");
+}
+
+int main()
+{
+    int a[50] = {0}, b[50] = {0}, res[50];
+    int n, m, val, choice;
+
+    printf("Enter size of universal set: ");
+    scanf("%d", &n);
+
+    printf("Enter number of elements in Set A: ");
+    scanf("%d", &m);
+    printf("Enter elements of Set A: ");
+    for (int i = 0; i < m; i++)
+    {
+        scanf("%d", &val);
+        a[val] = 1;
+    }
+
+    printf("Enter number of elements in Set B: ");
+    scanf("%d", &m);
+    printf("Enter elements of Set B: ");
+    for (int i = 0; i < m; i++)
+    {
+        scanf("%d", &val);
+        b[val] = 1;
+    }
+
+    while (1)
+    {
+        printf("\n1.Union 2.Intersection 3.A-B 4.B-A 5.Complement A 6.Complement B 7.Sym Diff 8.Display 9.Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+
+        if (choice == 1)
+        {
+            for (int i = 0; i < n; i++)
+                res[i] = a[i] | b[i];
+            display(res, n);
+        }
+        else if (choice == 2)
+        {
+            for (int i = 0; i < n; i++)
+                res[i] = a[i] & b[i];
+            display(res, n);
+        }
+        else if (choice == 3)
+        {
+            for (int i = 0; i < n; i++)
+                res[i] = a[i] & !b[i];
+            display(res, n);
+        }
+        else if (choice == 4)
+        {
+            for (int i = 0; i < n; i++)
+                res[i] = b[i] & !a[i];
+            display(res, n);
+        }
+        else if (choice == 5)
+        {
+            for (int i = 0; i < n; i++)
+                res[i] = !a[i];
+            display(res, n);
+        }
+        else if (choice == 6)
+        {
+            for (int i = 0; i < n; i++)
+                res[i] = !b[i];
+            display(res, n);
+        }
+        else if (choice == 7)
+        {
+            for (int i = 0; i < n; i++)
+                res[i] = a[i] ^ b[i];
+            display(res, n);
+        }
+        else if (choice == 8)
+        {
+            printf("Set A: ");
+            display(a, n);
+            printf("Set B: ");
+            display(b, n);
+        }
+        else if (choice == 9)
+        {
             break;
-        if (choice == 8) {
-            display("Set A", a, n);
-            display("Set B", b, n);
-            continue;
         }
-        if (choice < 1 || choice > 7) {
-            puts("Invalid choice");
-            continue;
+        else
+        {
+            printf("Invalid choice\n");
         }
-        for (int i = 0; i < n; i++) {
-            switch (choice) {
-            case 1: result[i] = a[i] | b[i]; break;
-            case 2: result[i] = a[i] & b[i]; break;
-            case 3: result[i] = a[i] & !b[i]; break;
-            case 4: result[i] = b[i] & !a[i]; break;
-            case 5: result[i] = !a[i]; break;
-            case 6: result[i] = !b[i]; break;
-            case 7: result[i] = a[i] ^ b[i]; break;
-            }
-        }
-        display(names[choice - 1], result, n);
     }
-    puts("Exiting...");
+
     return 0;
 }

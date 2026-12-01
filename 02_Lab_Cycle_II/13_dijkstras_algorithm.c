@@ -1,45 +1,59 @@
 #include <stdio.h>
-#include <limits.h>
-#define MAX 20
 
-int main(void)
+int main()
 {
-    int n, source, graph[MAX][MAX], dist[MAX], used[MAX] = {0};
+    int n, src, graph[20][20];
+    int dist[20], visited[20] = {0};
+
     printf("Enter number of vertices: ");
-    if (scanf("%d", &n) != 1 || n < 1 || n > MAX)
-        return 0;
-    puts("Enter weighted adjacency matrix (0 means no edge):");
+    scanf("%d", &n);
+
+    printf("Enter adjacency matrix:\n");
     for (int i = 0; i < n; i++)
         for (int j = 0; j < n; j++)
-            if (scanf("%d", &graph[i][j]) != 1)
-                return 0;
+            scanf("%d", &graph[i][j]);
+
     printf("Enter source vertex: ");
-    if (scanf("%d", &source) != 1 || source < 0 || source >= n)
-        return 0;
+    scanf("%d", &src);
 
     for (int i = 0; i < n; i++)
-        dist[i] = INT_MAX;
-    dist[source] = 0;
+        dist[i] = 999999;
 
-    for (int step = 0; step < n - 1; step++) {
-        int u = -1;
-        for (int i = 0; i < n; i++) {
-            if (!used[i] && (u == -1 || dist[i] < dist[u]))
+    dist[src] = 0;
+
+    for (int count = 0; count < n - 1; count++)
+    {
+        int min = 999999, u = -1;
+
+        for (int i = 0; i < n; i++)
+        {
+            if (!visited[i] && dist[i] < min)
+            {
+                min = dist[i];
                 u = i;
+            }
         }
-        if (u == -1 || dist[u] == INT_MAX)
+
+        if (u == -1)
             break;
-        used[u] = 1;
-        for (int v = 0; v < n; v++) {
-            if (!used[v] && graph[u][v] != 0 &&
-                dist[u] != INT_MAX &&
-                dist[u] + graph[u][v] < dist[v])
+
+        visited[u] = 1;
+
+        for (int v = 0; v < n; v++)
+        {
+            if (!visited[v] && graph[u][v] && dist[u] + graph[u][v] < dist[v])
                 dist[v] = dist[u] + graph[u][v];
         }
     }
 
-    puts("Shortest distances:");
+    printf("Shortest distances:\n");
     for (int i = 0; i < n; i++)
-        printf("%d -> %d : %d\n", source, i, dist[i] == INT_MAX ? -1 : dist[i]);
+    {
+        if (dist[i] == 999999)
+            printf("%d -> %d : -1\n", src, i);
+        else
+            printf("%d -> %d : %d\n", src, i, dist[i]);
+    }
+
     return 0;
 }

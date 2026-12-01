@@ -1,29 +1,34 @@
 #include <stdio.h>
-#define MAX 20
-#define INF 999999
 
-int main(void)
+int main()
 {
-    int n, graph[MAX][MAX], selected[MAX] = {0};
-    int total = 0, edges = 0;
+    int n, graph[20][20], visited[20] = {0};
+    int count = 0, total = 0;
 
     printf("Enter number of vertices: ");
-    if (scanf("%d", &n) != 1 || n < 1 || n > MAX)
-        return 0;
-    puts("Enter weighted adjacency matrix (0 means no edge):");
+    scanf("%d", &n);
+
+    printf("Enter adjacency matrix:\n");
     for (int i = 0; i < n; i++)
         for (int j = 0; j < n; j++)
-            if (scanf("%d", &graph[i][j]) != 1)
-                return 0;
+            scanf("%d", &graph[i][j]);
 
-    selected[0] = 1;
+    visited[0] = 1;
+
     printf("Minimum Spanning Tree:\n");
-    while (edges < n - 1) {
-        int min = INF, a = -1, b = -1;
-        for (int i = 0; i < n; i++) {
-            if (selected[i]) {
-                for (int j = 0; j < n; j++) {
-                    if (!selected[j] && graph[i][j] && graph[i][j] < min) {
+    while (count < n - 1)
+    {
+        int min = 999999;
+        int a = -1, b = -1;
+
+        for (int i = 0; i < n; i++)
+        {
+            if (visited[i])
+            {
+                for (int j = 0; j < n; j++)
+                {
+                    if (!visited[j] && graph[i][j] && graph[i][j] < min)
+                    {
                         min = graph[i][j];
                         a = i;
                         b = j;
@@ -31,15 +36,19 @@ int main(void)
                 }
             }
         }
-        if (a == -1) {
-            puts("Graph is disconnected");
+
+        if (a == -1)
+        {
+            printf("Disconnected graph\n");
             return 0;
         }
+
         printf("%d - %d : %d\n", a, b, min);
-        selected[b] = 1;
+        visited[b] = 1;
         total += min;
-        edges++;
+        count++;
     }
+
     printf("Total cost: %d\n", total);
     return 0;
 }

@@ -1,36 +1,41 @@
 #include <stdio.h>
-#define MAX 20
 
-int main(void)
+int main()
 {
-    int n, start, graph[MAX][MAX], visited[MAX] = {0};
-    int queue[MAX], front = 0, rear = 0;
+    int n, start, graph[20][20];
+    int visited[20] = {0}, queue[20];
+    int front = 0, rear = 0;
 
     printf("Enter number of vertices: ");
-    if (scanf("%d", &n) != 1 || n < 1 || n > MAX)
-        return 0;
-    puts("Enter adjacency matrix:");
+    scanf("%d", &n);
+
+    printf("Enter adjacency matrix:\n");
     for (int i = 0; i < n; i++)
         for (int j = 0; j < n; j++)
-            if (scanf("%d", &graph[i][j]) != 1)
-                return 0;
+            scanf("%d", &graph[i][j]);
+
     printf("Enter starting vertex: ");
-    if (scanf("%d", &start) != 1 || start < 0 || start >= n)
-        return 0;
+    scanf("%d", &start);
 
     queue[rear++] = start;
     visited[start] = 1;
-    puts("BFS traversal:");
-    while (front < rear) {
-        int vertex = queue[front++];
-        printf("%d ", vertex);
-        for (int i = 0; i < n; i++) {
-            if (graph[vertex][i] && !visited[i]) {
+
+    printf("BFS traversal:\n");
+    while (front < rear)
+    {
+        int v = queue[front++];
+        printf("%d ", v);
+
+        for (int i = 0; i < n; i++)
+        {
+            if (graph[v][i] && !visited[i])
+            {
                 queue[rear++] = i;
                 visited[i] = 1;
             }
         }
     }
-    puts("");
+
+    printf("\n");
     return 0;
 }

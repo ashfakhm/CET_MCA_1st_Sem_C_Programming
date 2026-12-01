@@ -1,44 +1,65 @@
 #include <stdio.h>
-#define MAX 5
 
-int main(void)
+int main()
 {
-    int q[MAX], front = 0, count = 0, choice, value;
-    puts("..Circular Queue Operations..");
-    while (1) {
-        puts("\n1.Enqueue 2.Dequeue 3.Display 4.Exit");
-        printf("Enter your choice: ");
-        if (scanf("%d", &choice) != 1 || choice == 4)
-            break;
-        if (choice == 1) {
-            printf("Enter the value: ");
-            if (scanf("%d", &value) != 1)
-                break;
-            if (count == MAX)
-                puts("Queue overflow!!");
-            else {
-                q[(front + count) % MAX] = value;
+    int q[5], front = 0, count = 0;
+    int choice, val;
+
+    while (1)
+    {
+        printf("\n1.Enqueue 2.Dequeue 3.Display 4.Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+
+        if (choice == 1)
+        {
+            if (count == 5)
+            {
+                printf("Queue is full\n");
+            }
+            else
+            {
+                printf("Enter value: ");
+                scanf("%d", &val);
+                q[(front + count) % 5] = val;
                 count++;
             }
-        } else if (choice == 2) {
-            if (count == 0) {
-                puts("Queue underflow");
-                continue;
-            }
-            front = (front + 1) % MAX;
-            count--;
-        } else if (choice != 3) {
-            puts("Invalid choice");
-            continue;
         }
-        if (count == 0)
-            puts("Queue is empty");
-        else {
-            for (int i = 0; i < count; i++)
-                printf("%d ", q[(front + i) % MAX]);
-            puts("");
+        else if (choice == 2)
+        {
+            if (count == 0)
+            {
+                printf("Queue is empty\n");
+            }
+            else
+            {
+                printf("Deleted: %d\n", q[front]);
+                front = (front + 1) % 5;
+                count--;
+            }
+        }
+        else if (choice == 3)
+        {
+            if (count == 0)
+            {
+                printf("Queue is empty\n");
+            }
+            else
+            {
+                for (int i = 0; i < count; i++)
+                    printf("%d ", q[(front + i) % 5]);
+                printf("\n");
+            }
+        }
+        else if (choice == 4)
+        {
+            break;
+        }
+        else
+        {
+            printf("Invalid choice\n");
         }
     }
-    puts("Exiting...");
+
     return 0;
 }

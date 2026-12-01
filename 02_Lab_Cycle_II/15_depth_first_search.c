@@ -1,36 +1,37 @@
 #include <stdio.h>
-#define MAX 20
 
-int graph[MAX][MAX], visited[MAX];
+int n, graph[20][20], visited[20];
 
-void dfs(int vertex, int n)
+void dfs(int v)
 {
-    printf("%d ", vertex);
-    visited[vertex] = 1;
-    for (int i = 0; i < n; i++) {
-        if (graph[vertex][i] && !visited[i])
-            dfs(i, n);
+    printf("%d ", v);
+    visited[v] = 1;
+
+    for (int i = 0; i < n; i++)
+    {
+        if (graph[v][i] && !visited[i])
+            dfs(i);
     }
 }
 
-int main(void)
+int main()
 {
-    int n, start;
+    int start;
+
     printf("Enter number of vertices: ");
-    if (scanf("%d", &n) != 1 || n < 1 || n > MAX)
-        return 0;
-    puts("Enter adjacency matrix:");
-    for (int i = 0; i < n; i++) {
+    scanf("%d", &n);
+
+    printf("Enter adjacency matrix:\n");
+    for (int i = 0; i < n; i++)
         for (int j = 0; j < n; j++)
-            if (scanf("%d", &graph[i][j]) != 1)
-                return 0;
-        visited[i] = 0;
-    }
+            scanf("%d", &graph[i][j]);
+
     printf("Enter starting vertex: ");
-    if (scanf("%d", &start) != 1 || start < 0 || start >= n)
-        return 0;
-    puts("DFS traversal:");
-    dfs(start, n);
-    puts("");
+    scanf("%d", &start);
+
+    printf("DFS traversal:\n");
+    dfs(start);
+    printf("\n");
+
     return 0;
 }

@@ -1,58 +1,98 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-typedef struct Node {
-    int data;
-    struct Node *next;
-} Node;
-
-void display(Node *top)
+struct node
 {
-    if (top == NULL)
-        puts("Stack underflow");
-    for (Node *p = top; p != NULL; p = p->next)
-        printf("%d%s", p->data, p->next ? "->" : "\n");
+    int data;
+    struct node *next;
+};
+
+struct node *top = NULL;
+
+void push(int val)
+{
+    struct node *p = malloc(sizeof(struct node));
+    p->data = val;
+    p->next = top;
+    top = p;
 }
 
-int main(void)
+void pop()
 {
-    Node *top = NULL;
-    int choice, value;
-    puts("..Stack Operations..");
-    while (1) {
-        puts("\n1.Push 2.Pop 3.Peek 4.Display 5.Exit");
-        printf("Enter your choice: ");
-        if (scanf("%d", &choice) != 1 || choice == 5)
-            break;
-        if (choice == 1) {
-            printf("Enter the value: ");
-            if (scanf("%d", &value) != 1)
-                break;
-            Node *p = malloc(sizeof *p);
-            if (p == NULL) {
-                puts("Memory allocation failed");
-                continue;
-            }
-            p->data = value;
-            p->next = top;
-            top = p;
-        } else if (choice == 2 && top != NULL) {
-            Node *p = top;
-            top = top->next;
-            free(p);
-        } else if (choice == 3 && top != NULL) {
-            printf("Top node is:%d\n", top->data);
+    if (top == NULL)
+    {
+        printf("Stack is empty\n");
+        return;
+    }
+
+    struct node *p = top;
+    printf("Popped: %d\n", p->data);
+    top = top->next;
+    free(p);
+}
+
+void peek()
+{
+    if (top == NULL)
+        printf("Stack is empty\n");
+    else
+        printf("Top: %d\n", top->data);
+}
+
+void display()
+{
+    if (top == NULL)
+    {
+        printf("Stack is empty\n");
+        return;
+    }
+
+    struct node *p = top;
+    while (p != NULL)
+    {
+        printf("%d -> ", p->data);
+        p = p->next;
+    }
+    printf("NULL\n");
+}
+
+int main()
+{
+    int choice, val;
+
+    while (1)
+    {
+        printf("\n1.Push 2.Pop 3.Peek 4.Display 5.Exit\n");
+        printf("Enter choice: ");
+        scanf("%d", &choice);
+
+        if (choice == 1)
+        {
+            printf("Enter value: ");
+            scanf("%d", &val);
+            push(val);
         }
-        if (choice >= 1 && choice <= 4)
-            display(top);
+        else if (choice == 2)
+        {
+            pop();
+        }
+        else if (choice == 3)
+        {
+            peek();
+        }
+        else if (choice == 4)
+        {
+            display();
+        }
+        else if (choice == 5)
+        {
+            break;
+        }
         else
-            puts("Invalid choice");
+        {
+            printf("Invalid choice\n");
+        }
     }
-    while (top != NULL) {
-        Node *p = top;
-        top = top->next;
-        free(p);
-    }
-    puts("Exiting...");
+
     return 0;
 }
